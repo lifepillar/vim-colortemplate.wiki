@@ -6,4 +6,4 @@
 
 2. Hey, where's the documentation?!
 
-See `:help colortemplate.txt`.
+- See `:help colortemplate.txt`.
