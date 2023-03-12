@@ -43,7 +43,7 @@ But don't worry! You don't need to install PostgreSQL, or even SQLite! The datab
 
 This architecture has two main advantages: first, it makes it much simpler to reason about the code and to enforce integrity constraints. Second, it is easy to extend. For example, you may write your own generator with a few queries.
 
-Both the parser and the Relational engine are generic components: for that reason, that have been implemented as generic libraries, external to Colortemplate. They reside in the [vim-devel](https://github.com/lifepillar/vim-devel) repository, which is therefore a dependency of Colortemplate v3.
+Both the parser and the Relational engine are generic components: for that reason, those have been implemented as generic libraries, external to Colortemplate. They reside in the [vim-devel](https://github.com/lifepillar/vim-devel) repository, which is therefore a dependency of Colortemplate v3.
 
 ## Differences from Colortemplate v2
 
