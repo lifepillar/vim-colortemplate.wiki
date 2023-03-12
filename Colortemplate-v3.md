@@ -17,7 +17,7 @@ The first two points will hopefully attract other developers: it is my intention
 
 The last two points will hopefully attract more users!
 
-**Backward compatibility is not a goal:** older Vim and Neovim are not supported. Colortemplate v2 is stable and working, you may still use that if necessary.
+**Backward compatibility is not a goal:** older Vim and Neovim are not supported. The syntax, too, is not backward compatible: to use Colortemplate v3 you will have to update your templates. Colortemplate v2 is stable, working and stil supported: you may still use it if you want!
 
 ## Architecture
 
@@ -38,3 +38,39 @@ Both the parser and the Relational engine are generic components: for that reaso
 
 ## Differences from Colortemplate v2
 
+The v3 syntax differs from v2 in the following aspects:
+
+- the main difference is that highlight group definitions have a new, declarative, syntax (kudos to @romainl for the original idea!). A mandatory default definition may be followed by zero or more overriding definitions for specific variants and/or based on the value of a *discriminator* variable. For instance:
+
+  ```
+  Normal                white black
+    /256/8+transp_bg 1  white none
+
+  Title                 red   black
+  Title/256             red   black  underline
+  ```
+
+defines `Normal` as white on black by default, but in 256-color and 8-color terminals the background is set to `NONE` if the `transp_bg` discriminator is equal to `1`. `Title` is red on black by default, but is also underline in 256-color terminals.
+- The order of the highlight group declarations does not matter, except that a default definition must be provided before an overriding definition. Space does not matter either (with the exception mentioned below). For instance, the following is equivalent to the snippet above:
+
+  ```
+  Title         red    black
+  Normal        white  black  /256 +transp_bg 1  white  none
+  Title/256     red    black  underline
+  Normal/8
+    +transp_bg  white  none
+  ```
+- Space generally does not matter, except that **each highlight group's name must appear at the start of a line**.
+- The new syntax makes `term=` and `gui=` obsolete, so they do not exist in v3.
+- Similarly, the `Variant` directive has been dropped.
+- To define discriminators, a new `#const` keyword has been added, with a syntax that resembles Vim 9 constant assignment: see Colortemplate's help file for details.
+- The following keywords have been removed: `#if`, `#else`, `#endif`, `#let`, `#unlet`, `#call`.
+- The `Background` directive works as before, but it only accepts `dark` and `light` as valid values; `any` is not valid any more. If there is code common to the dark and light backgrounds, you may put it in a separate file and use `Include` to include it once for each background.
+- It is now mandatory to explicitly specify which variants are supported. For that, there is a new directive called `Variants` (with the final `s`). The supported variants must be defined before any color or highlight group definition.
+- Some metadata directive now can appear multiple times: `Author`, `Maintainer`, `Description`, `URL`. This allows you to easily define more than one author,  maintainer, URL, and provide longer descriptions. `Website` has been removed, as multiple `URL`s can be used.
+
+Some features have not been reimplemented yet: verbatim blocks, aux files (including help files), reset/endreset blocks, RGB values, tilde for base256 colors, and other minor things. Some of these will be implemented (tilde support, definitely), some will not, and some will be reinstated in a different form.
+
+As for the color scheme generation, my idea is to provide a few alternatives. For now, there is a backend that generates a color scheme in Vim 9 script format. But, as mentioned above, writing new generators is relatively easy and, eventually, it should become possible to easily “plug” the desired generator.
+
+So, stay tuned!
