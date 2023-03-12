@@ -90,6 +90,7 @@ defines `Normal` as white on black by default, but in 256-color and 8-color term
 - The `Background` directive works as before, but it only accepts `dark` and `light` as valid values; `any` is not valid any more. If there is code common to the dark and light backgrounds, you may put it in a separate file and use `Include` to include it once for each background.
 - It is now mandatory to explicitly specify which variants are supported. For that, there is a new directive called `Variants` (with the final `s`). The supported variants must be defined before any color or highlight group definition.
 - Some metadata directive now can appear multiple times: `Author`, `Maintainer`, `Description`, `URL`. This allows you to easily define more than one author,  maintainer, URL, and provide longer descriptions. `Website` has been removed, as multiple `URL`s can be used.
+- `Term colors` is used only once, and its value must consists of exactly 16 color names. The value may span multiple lines.
 
 Some features have not been reimplemented yet: verbatim blocks, aux files (including help files), reset/endreset blocks, RGB values, tilde for base256 colors, and other minor things. Some of these will be implemented (tilde support, definitely), some will not, and some will be reinstated in a different form.
 
