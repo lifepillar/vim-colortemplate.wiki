@@ -39,7 +39,7 @@ Typically, a parser returns a more or less abstract and hierarchical representat
 
 ![Colortemplate-Data-Model](https://user-images.githubusercontent.com/1193314/224555096-06126acf-cc60-42a5-a699-62882653f67d.png)
 
-But don't worry! You don't need to install PostgreSQL, or even SQLite! The database is in-memory data structure, and the query language is just a Vim 9 script implementation of Relational Algebra.
+But don't worry! You don't need to install PostgreSQL, or even SQLite! The database is a simple Vim 9 script, in-memory, data structure, and the query language is just a Vim 9 script implementation of Relational Algebra.
 
 This architecture has two main advantages: first, it makes it much simpler to reason about the code and to enforce integrity constraints. Second, it is easy to extend. For example, you may write your own generator with a few queries.
 
