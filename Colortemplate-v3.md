@@ -59,7 +59,7 @@ The v3 syntax differs from v2 in the following aspects:
   Title/256             red   black  underline
   ```
 
-defines `Normal` as white on black by default, but in 256-color and 8-color terminals the background is set to `NONE` if the `transp_bg` discriminator is equal to `1`. `Title` is red on black by default, but is also underline in 256-color terminals.
+defines `Normal` as white on black by default, but in 256-color and 8-color terminals the background is set to `NONE` if the `transp_bg` discriminator is equal to `1`. `Title` is red on black by default, but is also underlined in 256-color terminals. There is some more information in the help file, although the documentation is not fully up to date yet.
 - The order of the highlight group declarations does not matter, except that a default definition must be provided before an overriding definition. Space does not matter either (with the exception mentioned below). For instance, the following is equivalent to the snippet above:
 
   ```
