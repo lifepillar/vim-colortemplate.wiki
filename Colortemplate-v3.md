@@ -6,10 +6,11 @@
 
 If you are brave enough, here is a few things you should be aware of:
 
-- currently, only `:Colortemplate` has been (re)implemented.
-- the new code mostly resides in `autoload/v3` (and `test/v3` for tests).
+- currently, only `:Colortemplate` has been (re)implemented;
+- the new code mostly resides in `autoload/v3` (and `test/v3` for tests);
 - [vim-devel](https://github.com/lifepillar/vim-devel) is a mandatory dependency;
-- for now the output is written to a new buffer, but not saved.
+- for now the output is written to a new buffer, but not saved;
+- a few templates have been converted to the new syntax (`dark` and `dark_and_light`), but the others are not yet been translated.
 
 
 ## Vision
