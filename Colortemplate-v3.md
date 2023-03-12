@@ -2,7 +2,15 @@
 
 …Or, at least, the future of Colortemplate :-)
 
-**NOTE:** Colortemplate v3 is currently under development and the implementation is incomplete. To experiment with it, clone Colortemplate repository and check out the `v3` branch. Use with care: your passwords may be deleted otherwise!
+**NOTE:** Colortemplate v3 is currently under development and the implementation is incomplete. To experiment with it, clone Colortemplate repository and check out the `v3` branch. Use with care: your passwords will be sucked into a black hole otherwise!
+
+If you are brave enough, here is a few things you should be aware of:
+
+- currently, only `:Colortemplate` has been (re)implemented.
+- the new code mostly resides in `autoload/v3` (and `test/v3` for tests).
+- [vim-devel](https://github.com/lifepillar/vim-devel) is a mandatory dependency;
+- for now the output is written to a new buffer, but not saved.
+
 
 ## Vision
 
