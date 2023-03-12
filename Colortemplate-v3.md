@@ -35,7 +35,7 @@ Colortemplate is essentially a transpiler: it takes the definition of a color sc
 - a parser (or “frontend”, to use trendy buzzwords), and
 - a color scheme generator (or “backend“).
 
-Typically, a parser returns a more or less abstract and hierarchical representation of the parsed text in the form of a parse tree or abstract syntax tree. *Colortemplate, instead, transforms the parsed text into a Relational database,* which can then be conveniently queried by the generator to produce the output (or by other components for other purposes, e.g., to produce color statistics). This is the database schema:
+Typically, a parser returns a more or less abstract and hierarchical representation of the parsed text in the form of a parse tree or abstract syntax tree. **Colortemplate, instead, transforms the parsed text into a Relational database,** which can then be conveniently queried by the generator to produce the output (or by other components for other purposes, e.g., to produce color statistics). This is the database schema:
 
 ![Colortemplate-Data-Model](https://user-images.githubusercontent.com/1193314/224555096-06126acf-cc60-42a5-a699-62882653f67d.png)
 
