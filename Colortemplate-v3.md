@@ -70,6 +70,18 @@ defines `Normal` as white on black by default, but in 256-color and 8-color term
     +transp_bg  white  none
   ```
 - Space generally does not matter, except that **each highlight group's name must appear at the start of a line**.
+- Special colors *must* be defined before attributes, e.g. this is valid:
+
+  ```
+  SpellBad  red white s=red bold,underline
+  ```
+  
+  but this is not:
+
+  ```
+  SpellBad  red white bold,underline s=red
+  ```
+
 - The new syntax makes `term=` and `gui=` obsolete, so they do not exist in v3.
 - Similarly, the `Variant` directive has been dropped.
 - To define discriminators, a new `#const` keyword has been added, with a syntax that resembles Vim 9 constant assignment: see Colortemplate's help file for details.
