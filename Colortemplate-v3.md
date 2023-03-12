@@ -85,6 +85,7 @@ defines `Normal` as white on black by default, but in 256-color and 8-color term
 - The new syntax makes `term=` and `gui=` obsolete, so they do not exist in v3.
 - Similarly, the `Variant` directive has been dropped.
 - To define discriminators, a new `#const` keyword has been added, with a syntax that resembles Vim 9 constant assignment: see Colortemplate's help file for details.
+- Italic is not dealt with automatically any more, but the same behaviour as in v2 wrt italics detection can be implemented by the user with a discriminator and some overrides. I think that, despite making a template slightly more verbose, explicit definitions are clearer. Besides, users may define the detection method as they like.
 - The following keywords have been removed: `#if`, `#else`, `#endif`, `#let`, `#unlet`, `#call`.
 - The `Background` directive works as before, but it only accepts `dark` and `light` as valid values; `any` is not valid any more. If there is code common to the dark and light backgrounds, you may put it in a separate file and use `Include` to include it once for each background.
 - It is now mandatory to explicitly specify which variants are supported. For that, there is a new directive called `Variants` (with the final `s`). The supported variants must be defined before any color or highlight group definition.
