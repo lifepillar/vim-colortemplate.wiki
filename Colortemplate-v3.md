@@ -4,13 +4,11 @@
 
 **NOTE:** Colortemplate v3 is currently under development and the implementation is incomplete. To experiment with it, clone Colortemplate repository and check out the `v3` branch. Use with care: your passwords will be sucked into a black hole otherwise!
 
-If you are brave enough, here is a few things you should be aware of:
+If you are brave enough, here is a few things to know:
 
-- currently, only `:Colortemplate` has been (re)implemented;
-- the new code mostly resides in `autoload/v3` (and `test/v3` for tests);
+- the new code mostly resides in `autoload/v3` (and `test/v3` for tests); old code coexists with new code, but the old code will eventually be removed;
 - [vim-devel](https://github.com/lifepillar/vim-devel) is a mandatory dependency;
-- for now the output is written to a new buffer, but not saved;
-- a few templates have been converted to the new syntax (`dark` and `dark_and_light`), but the others have not been translated yet.
+- to get acquainted with the new syntax, start with the sample templates in the `templates` folder.
 
 
 ## Vision
