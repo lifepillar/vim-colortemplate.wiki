@@ -24,7 +24,7 @@ The first two points will hopefully attract other developers: it is my intention
 
 The last two points will hopefully attract more users!
 
-**Backward compatibility is not a goal:** older Vim and Neovim are not supported. The syntax, too, is not backward compatible: to use Colortemplate v3 you will have to update your templates. Colortemplate v2 is stable, working and still supported: you may still use it if you want!
+**Backward compatibility is not a goal:** older Vim and Neovim are not supported. The syntax, too, is not backward compatible: to use Colortemplate v3 you will have to update your templates (on the good side, unless your template is very complex the changes are fairly simple). Colortemplate v2 is stable, working and still supported: you may still use it if you want!
 
 ## Architecture
 
