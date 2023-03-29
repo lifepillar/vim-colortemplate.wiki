@@ -89,8 +89,10 @@ defines `Normal` as white on black by default, but in 256-color and 8-color term
 - It is now mandatory to explicitly specify which variants are supported. For that, there is a new directive called `Variants` (with the final `s`). The supported variants must be defined before any color or highlight group definition.
 - Some metadata directive now can appear multiple times: `Author`, `Maintainer`, `Description`, `URL`. This allows you to easily define more than one author,  maintainer, URL, and provide longer descriptions. `Website` has been removed, as multiple `URL`s can be used.
 - `Term colors` is used only once, and its value must consists of exactly 16 color names. The value may span multiple lines.
+- Verbatim blocks are concatenated and put *at the start of the color scheme.* Verbatim blocks may be used to define some preamble (for example, a function used for the definition of a discriminator).
+- `documentation`/`enddocumentation` has been renamed `helpfile`/`endhelpfile`.
 
-Some features have not been reimplemented yet: verbatim blocks, aux files (including help files), reset/endreset blocks, RGB values, tilde for base256 colors, and other minor things. Some of these will be implemented (tilde support, definitely), some will not, and some will be reinstated in a different form.
+Some other relatively minor features will probably be dropped: `reset`/`endreset` blocks, RGB values, and other minor things.
 
 As for the color scheme generation, my idea is to provide a few alternatives. For now, there is a backend that generates a color scheme in Vim 9 script format. But, as mentioned above, writing new generators is relatively easy and, eventually, it should become possible to easily “plug” the desired generator.
 
