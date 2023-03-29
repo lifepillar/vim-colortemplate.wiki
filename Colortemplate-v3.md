@@ -89,7 +89,7 @@ defines `Normal` as white on black by default, but in 256-color and 8-color term
 - It is now mandatory to explicitly specify which variants are supported. For that, there is a new directive called `Variants` (with the final `s`). The supported variants must be defined before any color or highlight group definition.
 - Some metadata directive now can appear multiple times: `Author`, `Maintainer`, `Description`, `URL`. This allows you to easily define more than one author,  maintainer, URL, and provide longer descriptions. `Website` has been removed, as multiple `URL`s can be used.
 - `Term colors` is used only once, and its value must consists of exactly 16 color names. The value may span multiple lines.
-- Verbatim blocks are concatenated and put *at the start of the color scheme.* Verbatim blocks may be used to define some preamble (for example, a function used for the definition of a discriminator).
+- Verbatim blocks are concatenated and put *at the start of the color scheme.* So, a simpler semantics. Verbatim blocks may be used to define some preamble (for example, a function used for the definition of a discriminator). The new declarative syntax for highlight groups combined with discriminators is likely sufficient to cover all the other uses that a `verbatimblock` had in v2 templates.
 - `documentation`/`enddocumentation` has been renamed `helpfile`/`endhelpfile`.
 
 Some other relatively minor features will probably be dropped: `reset`/`endreset` blocks, RGB values, and other minor things.
