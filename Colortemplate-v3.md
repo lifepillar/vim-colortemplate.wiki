@@ -2,7 +2,7 @@
 
 …Or, at least, the future of Colortemplate :-)
 
-**NOTE:** Colortemplate v3 is currently under development and the implementation is incomplete. To experiment with it, clone Colortemplate repository and check out the `v3` branch. Use with care: your passwords will be sucked into a black hole otherwise!
+**NOTE:** Colortemplate v3 is currently under development. To experiment with it, clone Colortemplate repository and check out the `v3` branch. Use with care: your passwords will be sucked into a black hole otherwise!
 
 If you are brave enough, here is a few things to know:
 
@@ -58,7 +58,7 @@ The v3 syntax differs from v2 in the following aspects:
   ```
 
 defines `Normal` as white on black by default, but in 256-color and 8-color terminals the background is set to `NONE` if the `transp_bg` discriminator is equal to `1`. `Title` is red on black by default, but is also underlined in 256-color terminals. There is some more information in the help file, although the documentation is not fully up to date yet.
-- The order of the highlight group declarations does not matter, except that a default definition must be provided before an overriding definition. Space does not matter either (with the exception mentioned below). For instance, the following is equivalent to the snippet above:
+- The order of the highlight group declarations does not matter, except that a default definition must be provided before an overriding definition. Space does not matter either (with the exception mentioned below). For instance, the following is equivalent to the snippet above, although laid out in a less clear way:
 
   ```
   Title         red    black
@@ -74,7 +74,7 @@ defines `Normal` as white on black by default, but in 256-color and 8-color term
   SpellBad  red white s=red bold,underline
   ```
   
-  but this is not:
+  but this is no more accepted as valid syntax:
 
   ```
   SpellBad  red white bold,underline s=red
@@ -85,15 +85,14 @@ defines `Normal` as white on black by default, but in 256-color and 8-color term
 - To define discriminators, a new `#const` keyword has been added, with a syntax that resembles Vim 9 constant assignment: see Colortemplate's help file for details.
 - Italic is not dealt with automatically any more, but the same behaviour as in v2 wrt italics detection can be implemented by the user with a discriminator and some overrides. I think that, despite making a template slightly more verbose, explicit definitions are clearer. Besides, users may define the detection method as they like.
 - The following keywords have been removed: `#if`, `#else`, `#endif`, `#let`, `#unlet`, `#call`.
-- The `Background` directive works as before, but it only accepts `dark` and `light` as valid values; `any` is not valid any more. If there is code common to the dark and light backgrounds, you may put it in a separate file and use `Include` to include it once for each background.
-- It is now mandatory to explicitly specify which variants are supported. For that, there is a new directive called `Variants` (with the final `s`). The supported variants must be defined before any color or highlight group definition.
-- Some metadata directive now can appear multiple times: `Author`, `Maintainer`, `Description`, `URL`. This allows you to easily define more than one author,  maintainer, URL, and provide longer descriptions. `Website` has been removed, as multiple `URL`s can be used.
-- `Term colors` is used only once, and its value must consists of exactly 16 color names. The value may span multiple lines.
-- Verbatim blocks are concatenated and put *at the start of the color scheme.* So, a simpler semantics. Verbatim blocks may be used to define some preamble (for example, a function used for the definition of a discriminator). The new declarative syntax for highlight groups combined with discriminators is likely sufficient to cover all the other uses that a `verbatim` block had in v2 templates.
+- The generated color scheme always generates definition for GUI environments. To support other environments (e.g., 256-color terminals), a new directive called `Variants` (with the final `s`) must be used. The supported variants must be declared before any color or highlight group definition.
+- Some metadata directives can be repeated: `Author`, `Maintainer`, `Description`, `URL`. This allows you to define more than one author,  maintainer, URL, and provide longer descriptions. `Website` has been removed, as multiple `URL`s can be used.
+- `Term colors` is used only once per background, and its value must consists of exactly 16 color names. The values may span multiple lines.
+- Verbatim blocks are concatenated and put *at the start of the color scheme.* Hence, a simpler semantics. Verbatim blocks may be used to define some preamble (for example, a function used for the definition of a discriminator). The new declarative syntax for highlight groups combined with discriminators is deemed sufficient to cover all the other uses that a `verbatim` block had in v2 templates.
 - `documentation`/`enddocumentation` has been renamed `helpfile`/`endhelpfile`.
 
 Some other relatively minor features will probably be dropped: `reset`/`endreset` blocks, RGB values, and other minor things.
 
-As for the color scheme generation, my idea is to provide a few alternatives. For now, there is a backend that generates a color scheme in Vim 9 script format. But, as mentioned above, writing new generators is relatively easy and, eventually, it should become possible to easily “plug” the desired generator.
+For color scheme generation more alternatives are supported. For now, there is a backend that generates a color scheme in Vim 9 script format or in legacy Vim script. But, as mentioned above, writing new generators is relatively easy and, eventually, it should become possible to easily “plug” the desired generator.
 
 So, stay tuned!
