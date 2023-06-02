@@ -9,4 +9,5 @@ Typically, a parser returns a more or less abstract and hierarchical representat
 
 The data model, depicted below, is implemented in `autoload/v3/colorscheme.vim`:
 
-![Colortemplate](https://github.com/lifepillar/vim-colortemplate/assets/1193314/5b5594dc-8085-45a8-85fb-90b90d02ad9f)
+![Colortemplate](https://github.com/lifepillar/vim-colortemplate/assets/1193314/f892c8c1-5310-4dca-a181-c2939891f119)
+
