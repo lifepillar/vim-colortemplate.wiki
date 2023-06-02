@@ -1,4 +1,4 @@
-# Colortemplate v3: The Future of Vim Color scheme Design
+# [OLD/ARCHIVED] Colortemplate v3: The Future of Vim Color scheme Design
 
 …Or, at least, the future of Colortemplate :-)
 
