@@ -14,6 +14,5 @@ The parser can also be swapped for a different parser, although currently only o
 
 The database is the glue between parsers and generators. The data model, depicted below, is implemented in `autoload/colorscheme.vim`:
 
-![Colortemplate](https://github.com/user-attachments/assets/60a1aa06-fe8d-4922-9f65-32346fdb137e)
-
+![Colortemplate](https://github.com/user-attachments/assets/5e2422e7-a697-49b4-94bd-00539f29ffaa)
 
